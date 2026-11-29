@@ -10,9 +10,10 @@
       content="Clinimed Odontologia em Votuporanga: atendimento multidisciplinar, estrutura moderna e mais de 40 procedimentos em um só lugar."
     />
     <title>Clinimed Odontologia | Votuporanga</title>
-    <link rel="stylesheet" href="_CSS/styles.css?v=20" />
+    <link rel="stylesheet" href="_CSS/styles.css?v=21" />
     <link rel="stylesheet" href="_CSS/footer.css?v=1">
-    <link rel="stylesheet" href="_CSS/hero-home.css?v=3">
+    <link rel="stylesheet" href="_CSS/hero-home.css?v=4">
+    <link rel="stylesheet" href="_CSS/hero-swoosh.css?v=1">
 </head>
   <body>
     <main>
@@ -73,34 +74,36 @@
           </div>
         </div>
 
-        <div class="r-section-shell" aria-hidden="true">
-          <!-- Faixa animada sobre a curva original, de borda a borda. -->
-          <svg class="hero-liquid-divider hero-liquid-flow-v2" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <!-- HeroSwoosh: divisória e lâmina usam a mesma curva, sem alterar o layout. -->
+        <div class="r-section-shell hero-swoosh" aria-hidden="true">
+          <svg class="hero-swoosh__svg" viewBox="0 0 1000 64" preserveAspectRatio="none" focusable="false">
             <defs>
-              <linearGradient id="clinimed-liquid-body" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#0B7A3B" />
-                <stop offset="34%" stop-color="#168C42" />
-                <stop offset="68%" stop-color="#2FA84F" />
-                <stop offset="90%" stop-color="#6DCC84" />
-                <stop offset="100%" stop-color="#8FD9A8" />
+              <!-- Duas curvas fecham a lâmina: pontas finas e centro de 7px. -->
+              <path id="hero-swoosh-blade" d="M0 34 C260 -6 660 -6 1000 28 C660 3.3333 260 3.3333 0 34Z" />
+              <linearGradient id="hero-swoosh-color" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="var(--hero-swoosh-start)" />
+                <stop offset="65%" stop-color="var(--hero-swoosh-middle)" />
+                <stop offset="100%" stop-color="var(--hero-swoosh-end)" />
               </linearGradient>
-              <linearGradient id="clinimed-liquid-glint" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#EAFFEE" stop-opacity=".94" />
-                <stop offset="100%" stop-color="#B1F5C5" stop-opacity=".10" />
+              <linearGradient id="hero-swoosh-light" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#fff" stop-opacity="0" />
+                <stop offset="50%" stop-color="#fff" stop-opacity=".85" />
+                <stop offset="100%" stop-color="#fff" stop-opacity="0" />
               </linearGradient>
-              <linearGradient id="clinimed-liquid-drop" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#45B963" stop-opacity=".20" />
-                <stop offset="58%" stop-color="#84E3A0" stop-opacity=".86" />
-                <stop offset="100%" stop-color="#D9FFE3" stop-opacity=".95" />
-              </linearGradient>
+              <mask id="hero-swoosh-reveal" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="1000" height="64">
+                <rect class="hero-swoosh__reveal" x="0" y="0" width="1000" height="64" fill="#fff" />
+              </mask>
+              <clipPath id="hero-swoosh-clip" clipPathUnits="userSpaceOnUse">
+                <use href="#hero-swoosh-blade" />
+              </clipPath>
             </defs>
-            <path class="hero-liquid-layer hero-liquid-shadow" pathLength="1000" d="M 0 100 C 0 45 220 0 490 0 L 510 0 C 780 0 1000 45 1000 100" />
-            <path class="hero-liquid-layer hero-liquid-depth" pathLength="1000" d="M 0 100 C 0 45 220 0 490 0 L 510 0 C 780 0 1000 45 1000 100" />
-            <path class="hero-liquid-layer hero-liquid-core" pathLength="1000" d="M 0 100 C 0 45 220 0 490 0 L 510 0 C 780 0 1000 45 1000 100" />
-            <path class="hero-liquid-layer hero-liquid-edge" pathLength="1000" d="M 0 100 C 0 45 220 0 490 0 L 510 0 C 780 0 1000 45 1000 100" />
-            <path class="hero-liquid-current" pathLength="1000" d="M 0 100 C 0 45 220 0 490 0 L 510 0 C 780 0 1000 45 1000 100" />
-            <path class="hero-liquid-crest" pathLength="1000" d="M 0 100 C 0 45 220 0 490 0 L 510 0 C 780 0 1000 45 1000 100" />
-            <path class="hero-liquid-tip" pathLength="1000" d="M 0 100 C 0 45 220 0 490 0 L 510 0 C 780 0 1000 45 1000 100" />
+            <path class="hero-swoosh__surface" d="M0 34 C260 -6 660 -6 1000 28 V64 H0Z" />
+            <g mask="url(#hero-swoosh-reveal)">
+              <use href="#hero-swoosh-blade" fill="url(#hero-swoosh-color)" />
+              <g clip-path="url(#hero-swoosh-clip)">
+                <rect class="hero-swoosh__glint" x="-160" y="0" width="160" height="64" fill="url(#hero-swoosh-light)" />
+              </g>
+            </g>
           </svg>
         </div>
         <p class="r-section-label">Nossos tratamentos</p>

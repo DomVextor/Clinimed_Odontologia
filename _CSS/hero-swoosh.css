@@ -1,0 +1,77 @@
+/* HeroSwoosh — assinatura da marca na divisória da primeira dobra.
+   Ajustes concentrados aqui: tempos, cores e altura responsiva. */
+.hero-swoosh {
+  --hero-swoosh-duration: 1800ms;
+  --hero-swoosh-delay: 300ms;
+  --hero-swoosh-glint-duration: 650ms;
+  --hero-swoosh-easing: var(--ease-in-out, cubic-bezier(.65, 0, .35, 1));
+  --hero-swoosh-start: var(--green, #0b6b3a);
+  --hero-swoosh-middle: #8bd33f;
+  --hero-swoosh-end: var(--lime, #8bd33f);
+  --hero-swoosh-height: 64px;
+  pointer-events: none;
+}
+
+/* A superfície abaixo do SVG continua a seção sem emendas ou espaço extra. */
+.hero-swoosh::after {
+  position: absolute;
+  inset: calc(var(--hero-swoosh-height) - 1px) 0 0;
+  background: var(--paper);
+  content: "";
+}
+
+.hero-swoosh__svg {
+  position: absolute;
+  inset: 0 0 auto;
+  display: block;
+  width: 100%;
+  height: var(--hero-swoosh-height);
+  overflow: hidden;
+}
+
+.hero-swoosh__surface {
+  fill: var(--paper);
+}
+
+/* Só a máscara escala; a lâmina mantém sua curvatura e espessura. */
+.hero-swoosh__reveal {
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+
+.hero-swoosh__glint {
+  transform-box: view-box;
+  opacity: 0;
+}
+
+/* Estado padrão completo: também atende reduced-motion e CSS sem animação. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-swoosh__reveal {
+    animation: hero-swoosh-reveal var(--hero-swoosh-duration)
+      var(--hero-swoosh-easing) var(--hero-swoosh-delay) 1 both;
+  }
+
+  .hero-swoosh__glint {
+    animation: hero-swoosh-glint var(--hero-swoosh-glint-duration) linear
+      calc(var(--hero-swoosh-delay) + var(--hero-swoosh-duration)) 1 both;
+  }
+}
+
+@keyframes hero-swoosh-reveal {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Uma única passagem, recortada pela lâmina, depois de terminar o desenho. */
+@keyframes hero-swoosh-glint {
+  0% { transform: translateX(0); opacity: 0; }
+  15%, 85% { opacity: .55; }
+  100% { transform: translateX(1160px); opacity: 0; }
+}
+
+@media (max-width: 767px) {
+  .hero-swoosh {
+    /* O mesmo viewBox resulta em centro de ~4px e arco mais baixo no celular. */
+    --hero-swoosh-height: 38px;
+  }
+}
