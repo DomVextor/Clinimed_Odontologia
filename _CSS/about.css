@@ -97,10 +97,23 @@
 
 /* Encerramento: convite claro e endereço, sem repetir outro fundo escuro. */
 .ab-visit { padding: 0 0 75px; background: #fff; }
-.ab-visit-inner { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,.8fr); align-items: center; gap: 38px; padding: clamp(24px,4vw,56px); border: 1px solid #dbe7d8; border-radius: 22px; background: var(--ab-sage); }
-.ab-visit-copy > p:not(.ab-eyebrow) { max-width: 60ch; margin: 16px 0 0; color: var(--ab-muted); font-size: 16px; line-height: 1.7; }
-.ab-visit-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 13px; }
-.ab-visit-actions address { color: var(--ab-muted); font-size: 14px; font-style: normal; line-height: 1.6; }
+.ab-visit-inner { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); align-items: center; gap: clamp(28px,4vw,60px); padding: clamp(24px,4vw,56px); border: 1px solid #dbe7d8; border-radius: 22px; background: var(--ab-sage); }
+.ab-visit-copy { min-width: 0; }
+.ab-visit-copy .ab-heading { max-width: 19ch; text-wrap: balance; }
+.ab-visit-copy > p:not(.ab-eyebrow) { max-width: 56ch; margin: 18px 0 0; color: #40594b; font-size: 16px; line-height: 1.75; }
+.ab-visit-actions { min-width: 0; display: flex; flex-direction: column; align-items: stretch; gap: 18px; padding: clamp(22px,2.5vw,32px); background: #fff; border: 1px solid #dce7d9; border-radius: 18px; box-shadow: 0 8px 25px rgba(8,45,35,.035); }
+.ab-visit-contact-copy h3 { margin: 0; color: var(--ab-ink); font-family: 'Baloo Bhaina 2',Arial,sans-serif; font-size: 31px; font-weight: 700; line-height: 1.15; letter-spacing: -.025em; }
+.ab-visit-contact-copy p { margin: 5px 0 0; color: #40594b; font-size: 15px; line-height: 1.6; }
+.ab-visit-actions .ab-primary-link { width: 100%; min-height: 56px; gap: 11px; padding: 12px 18px; color: #fff; text-decoration: none; font-size: 15px; }
+.ab-visit-actions .ab-primary-link span { flex: 1; text-align: center; }
+.ab-visit-channel-icon { flex: 0 0 22px; width: 22px; height: 22px; }
+.ab-visit-location { padding-top: 17px; border-top: 1px solid #e0e8dc; }
+.ab-visit-address { display: flex; align-items: flex-start; gap: 12px; }
+.ab-visit-location-icon { flex: 0 0 24px; width: 24px; height: 24px; color: var(--ab-green); margin-top: 2px; }
+.ab-visit-address strong { display: block; color: var(--ab-ink); font-size: 15px; font-weight: 750; line-height: 1.45; margin-bottom: 3px; }
+.ab-visit-actions address { color: #40594b; font-size: 14px; font-style: normal; line-height: 1.6; }
+.ab-visit-location .ab-arrow-link { margin-left: 36px; margin-top: 5px; }
+
 
 /* Animações discretas; preferências de acessibilidade respeitadas. */
 .ab-reveal { opacity: 1; transform: none; transition: opacity .55s var(--ab-ease), transform .55s var(--ab-ease); }
@@ -156,6 +169,10 @@
   .ab-gallery figure { aspect-ratio: 4 / 3; }
   .ab-gallery figure:not(:first-child) { aspect-ratio: 16 / 10; }
   .ab-visit-inner { padding: 23px 18px; border-radius: 17px; }
+  .ab-visit-actions { padding: 20px 16px; gap: 15px; border-radius: 14px; }
+  .ab-visit-contact-copy h3 { font-size: 28px; }
+  .ab-visit-actions .ab-primary-link { padding: 12px 13px; font-size: 14px; gap: 8px; }
+  .ab-visit-location .ab-arrow-link { margin-left: 0; }
 }
 /* Microinterações dos links e botões — somente na página Quem Somos. */
 .ab-page .ab-action-arrow {
