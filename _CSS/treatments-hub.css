@@ -31,11 +31,13 @@
 .tx-hub .tx-filter-status { color:#496254;font-size:13px;margin-bottom:16px;min-height:20px; }
 .tx-hub .tx-grid { gap:16px; }
 .tx-hub .tx-card { border-radius:18px;border-color:#dbe5da;box-shadow:none;transition:transform .32s var(--tx-ease),box-shadow .32s var(--tx-ease),border-color .32s;scroll-margin-top:145px; }
-.tx-hub .tx-card-art { height:100px;margin:12px 12px 0;border-radius:12px;background:#eef3ea; }
+.tx-hub .tx-card-art { height:152px;margin:12px 12px 0;border-radius:12px;background:#eef3ea; }
 .tx-hub .tx-card[data-tone="mint"] .tx-card-art { background:#e2f1e8; }
 .tx-hub .tx-card[data-tone="sage"] .tx-card-art { background:#eaf0e7; }
 .tx-hub .tx-card[data-tone="cream"] .tx-card-art { background:#f2f0e7; }
-.tx-hub .tx-card-art svg { width:61px;height:61px;padding:0;border:0;border-radius:0;background:transparent;filter:none;stroke-width:1.65;color:#08752f; }
+/* PNGs originais: área uniforme e compensação das margens transparentes. */
+.tx-hub .tx-icon-frame { position:relative; display:block; width:124px; height:124px; flex:0 0 124px; overflow:hidden; }
+.tx-hub .tx-treatment-icon { position:absolute; display:block; width:100%;height:100%;max-width:none;max-height:none;left:50%;top:50%;transform:translate(-50%,-50%);object-fit:contain; pointer-events:none; }
 .tx-hub .tx-card-content { padding:19px 21px 20px; }
 .tx-hub .tx-card-category { color:#306647;font-size:11px;letter-spacing:.08em; }
 .tx-hub .tx-card h3 { min-height:0;margin:8px 0 9px;font-size:clamp(27px,2.2vw,32px);line-height:1.08; }
@@ -117,8 +119,8 @@
  .tx-hub .tx-catalog,.tx-hub .tx-process,.tx-hub .tx-reads,.tx-hub .tx-faq,.tx-hub .tx-cta{padding-block:48px}
  .tx-hub .tx-grid,.tx-hub .tx-reads-row{grid-template-columns:1fr;gap:12px}
  .tx-hub .tx-card{border-radius:16px}
- .tx-hub .tx-card-art{height:83px}
- .tx-hub .tx-card-art svg{width:50px;height:50px}
+ .tx-hub .tx-card-art{height:128px}
+ .tx-hub .tx-icon-frame{width:104px;height:104px;flex-basis:104px}
  .tx-hub .tx-card-content{padding:16px 18px}
  .tx-hub .tx-card-actions{margin-top:12px}
  .tx-hub .tx-filter{font-size:13px;padding:10px 13px}
