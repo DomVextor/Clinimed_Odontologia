@@ -7,7 +7,7 @@
   function applyFilter(category, announce = true) {
     let visible = 0;
     for (const card of cards) {
-      const show = category === 'todos' || card.dataset.treatmentCategory === category;
+      const show = category === 'todos' || card.dataset.treatmentCategory.split(/\s+/).includes(category);
       card.hidden = !show;
       if (show) visible += 1;
     }
@@ -15,8 +15,8 @@
       button.setAttribute('aria-pressed', String(button.dataset.treatmentFilter === category));
     }
     if (status) {
-      status.textContent = `${visible} ${visible === 1 ? 'tratamento disponível' : 'tratamentos disponíveis'} nesta seleção.`;
-      status.setAttribute('aria-live', announce ? 'polite' : 'off');
+      status.textContent = `${visible} ${visible === 1 ? 'tratamento' : 'tratamentos'}`;
+      if (announce) status.setAttribute('aria-live', 'polite');
     }
   }
 
@@ -28,7 +28,9 @@
 
   // Links diretos para uma especialidade continuam visíveis mesmo após filtrar.
   window.addEventListener('hashchange', () => {
-    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    const target = document.getElementById(id);
     if (target && target.matches('[data-treatment-category]') && target.hidden) {
       applyFilter('todos');
       target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
