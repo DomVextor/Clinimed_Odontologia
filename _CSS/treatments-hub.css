@@ -26,8 +26,10 @@
 .tx-hub .tx-catalog { padding:76px 0 84px;background:#fff;scroll-margin-top:130px; }
 .tx-hub .tx-catalog-header { margin-bottom:27px; }
 .tx-hub .tx-filters { gap:8px;margin-bottom:12px; }
-.tx-hub .tx-filter { color:#405a49;font-size:14px;min-height:44px;transition:background-color .25s,color .25s,border-color .25s; }
-.tx-hub .tx-filter:hover { transform:none; }
+.tx-hub .tx-filter { color:#17482e;background:#fff;border-color:#c4d6c8;font-size:14px;min-height:44px;transition:background-color .25s,color .25s,border-color .25s; }
+.tx-hub .tx-filter[aria-pressed="false"]:hover { color:#12552e;background:#edf5eb;border-color:#75ae81;transform:none; }
+.tx-hub .tx-filter[aria-pressed="true"] { color:#fff;background:#08752f;border-color:#08752f; }
+.tx-hub .tx-filter[aria-pressed="true"]:hover { color:#fff;background:#075e29;border-color:#075e29;transform:none; }
 .tx-hub .tx-filter-status { color:#496254;font-size:13px;margin-bottom:16px;min-height:20px; }
 .tx-hub .tx-grid { gap:16px; }
 .tx-hub .tx-card { border-radius:18px;border-color:#dbe5da;box-shadow:none;transition:transform .32s var(--tx-ease),box-shadow .32s var(--tx-ease),border-color .32s;scroll-margin-top:145px; }
