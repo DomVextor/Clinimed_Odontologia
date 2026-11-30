@@ -60,7 +60,7 @@
 .tx-hub .tx-steps { margin:25px 0 15px; }
 .tx-hub .tx-step { grid-template-columns:44px minmax(0,1fr);gap:15px;padding:16px 0; }
 .tx-hub .tx-step-icon { display:grid;place-items:center;width:44px;height:44px;border-radius:11px;background:#fff;color:#08752f; }
-.tx-hub .tx-step-icon svg { width:25px;height:25px; }
+.tx-hub .tx-step-icon-frame { position:relative;display:block;width:36px;height:36px;overflow:hidden; }
 .tx-hub .tx-step p { font-size:15px;color:var(--tx-muted);line-height:1.65; }
 .tx-hub .tx-reads { padding:76px 0;background:#fff; }
 .tx-hub .tx-reads-row { gap:14px;margin:26px 0 16px; }
