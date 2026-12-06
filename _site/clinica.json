@@ -1,7 +1,6 @@
 {
   "marca": "Clinimed Odontologia",
   "razaoSocial": "Clinimed Odontologia de Votuporanga Ltda.",
-  "nomeFantasia": "Plug Odontologia",
   "cnpj": "23.218.804/0001-67",
   "registroClinica": "EPAO-CROSP 15747",
   "responsavelTecnica": null,
@@ -25,7 +24,6 @@
   "redesSociais": [],
   "url": "https://clinimedodontologia.vercel.app/",
   "consultaCNPJ": "https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp",
-  "consultaCRO": "https://crosp.org.br/inscricao-e-registro/consulta_de_profissionais/",
   "profissional": {
     "nome": "Alessandra Mello Santos",
     "registro": "CRO-SP 65.864",

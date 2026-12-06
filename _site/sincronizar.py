@@ -60,7 +60,6 @@ def tokens():
     values = {
         "marca": CLINIC["marca"],
         "razao": CLINIC["razaoSocial"],
-        "fantasia": CLINIC["nomeFantasia"],
         "cnpj": CLINIC["cnpj"],
         "cro": CLINIC["registroClinica"],
         "rua": street(ADDRESS),
@@ -79,7 +78,6 @@ def tokens():
         "maps": map_url(),
         "mapaIncorporado": map_url(embedded=True),
         "consultaCNPJ": CLINIC["consultaCNPJ"],
-        "consultaCRO": CLINIC["consultaCRO"],
         "profNome": DOCTOR["nome"],
         "profCargo": DOCTOR["profissao"],
         "profCRO": DOCTOR["registro"],
@@ -119,7 +117,6 @@ def entity():
         "@type": "Dentist",
         "@id": CLINIC_ID,
         "name": CLINIC["marca"],
-        "alternateName": CLINIC["nomeFantasia"],
         "legalName": CLINIC["razaoSocial"],
         "taxID": CLINIC["cnpj"],
         "identifier": {"@type":"PropertyValue","propertyID":"CRO-SP","value":CLINIC["registroClinica"]},
