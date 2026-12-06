@@ -28,7 +28,7 @@
 .ab-breadcrumb a { color: #256d47; }
 .ab-breadcrumb a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .ab-intro-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(32px,5vw,72px); align-items: center; }
-.ab-display { max-width: 650px; margin: 18px 0 18px; color: var(--ab-ink); font-size: clamp(46px,5vw,72px); line-height: .99; }
+.ab-display { max-width: 650px; margin: 18px 0 18px; color: var(--ab-ink); font-size: clamp(2.75rem,4.5vw,4.15rem); line-height: 1.02; }
 .ab-display em { color: var(--ab-green); font-style: normal; }
 .ab-intro-copy .ab-lead { max-width: 550px; margin: 0; }
 .ab-intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 26px; }
@@ -52,8 +52,7 @@
 .ab-story-inset { position: absolute; right: 0; bottom: 29px; width: 35%; aspect-ratio: 4 / 3; object-fit: cover; border: 5px solid #fff; border-radius: 14px; box-shadow: 0 10px 24px rgba(7,67,36,.12); }
 .ab-photo-caption { margin: 13px 0 0; color: var(--ab-muted); font-size: 12px; }
 .ab-story-copy .ab-heading { margin-bottom: 22px; }
-.ab-story-copy > p:not(.ab-eyebrow):not(.ab-story-quote) { max-width: 64ch; color: var(--ab-muted); font-size: 16px; line-height: 1.78; margin: 0 0 15px; }
-.ab-story-quote { margin: 24px 0 0; padding: 4px 0 4px 17px; border-left: 3px solid #75b888; color: #0e5c32; font-size: clamp(19px,1.85vw,25px); font-weight: 650; line-height: 1.4; }
+.ab-story-copy > p { max-width: 64ch; color: var(--ab-muted); font-size: 16px; line-height: 1.78; margin: 0 0 15px; }
 
 /* O percurso do paciente: três cartões com ícones informativos. */
 .ab-values { padding: 76px 0 84px; background: var(--ab-sage); }
@@ -147,7 +146,7 @@
   .ab-container { width: calc(100% - 36px); }
   .ab-intro { padding: 20px 0 24px; }
   .ab-breadcrumb { margin-bottom: 25px; }
-  .ab-display { font-size: clamp(40px,10vw,51px); }
+  .ab-display { font-size: clamp(2.35rem,9vw,3.15rem); }
   .ab-heading, .ab-people h2 { font-size: clamp(34px,8.5vw,43px); }
   .ab-intro-copy .ab-lead { font-size: 16px; }
   .ab-intro-actions { align-items: flex-start; flex-direction: column; gap: 3px; margin-top: 20px; }

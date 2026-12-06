@@ -655,22 +655,17 @@ button, a, [role="button"] {
 }
 
 .about-layout { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(460px, .95fr); gap: 120px; align-items: center; }
-.about-gallery { position: relative; min-height: 710px; }
+.about-gallery { position: relative; min-height: clamp(440px, 43vw, 640px); }
 .about-image-main { position: absolute; inset: 0 16% 12% 0; overflow: hidden; border-radius: 44px 44px 180px 44px; }
 .about-image-main::after { position: absolute; inset: 0; background: linear-gradient(160deg, rgba(5, 54, 36, .05), rgba(5, 54, 36, .32)); content: ""; }
 .about-image-main img, .about-image-detail img { width: 100%; height: 100%; object-fit: cover; }
 .about-image-detail { position: absolute; right: 0; bottom: 0; width: 43%; height: 36%; overflow: hidden; border: 10px solid #073b29; border-radius: 80px 20px 20px 20px; box-shadow: 0 24px 60px rgba(0,0,0,.22); }
-.since-seal { position: absolute; top: 42px; right: 4%; display: grid; width: 158px; height: 158px; place-content: center; border-radius: 50%; color: #073b29; background: #c3ef59; text-align: center; transform: rotate(5deg); }
-.since-seal strong { font-family: "Baloo Bhaina 2", sans-serif; font-size: 42px; line-height: .8; }
-.since-seal span { margin-top: 8px; font-size: 11px; font-weight: 720; line-height: 1.25; text-transform: uppercase; }
 
-.about-copy .section-title { max-width: 650px; }
+.about-copy .section-title { max-width: 650px; text-wrap: balance; }
+.about-copy .section-title em { color: #c3ef59; font-style: normal; }
 .about-copy > p:not(.section-kicker) { max-width: 635px; margin: 24px 0 0; color: #c4d3ca; font-size: 18px; line-height: 1.65; }
-.about-copy .about-intro { color: #eef5ef; font-size: 22px; line-height: 1.5; }
-.about-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin: 52px 0 46px; padding-top: 34px; border-top: 1px solid rgba(255,255,255,.18); }
-.about-facts div { display: flex; flex-direction: column; gap: 8px; }
-.about-facts strong { color: #c3ef59; font-family: "Baloo Bhaina 2", sans-serif; font-size: 38px; line-height: .8; }
-.about-facts span { color: #c4d3ca; font-size: 13px; line-height: 1.35; }
+.about-copy > p.about-intro { color: #eef5ef; font-size: clamp(1.0625rem, 1.65vw, 1.375rem); line-height: 1.6; }
+.about-copy .button-secondary { margin-top: 28px; text-align: center; }
 
 .button-secondary, .button-contact {
   display: inline-flex;
@@ -938,7 +933,6 @@ button, a, [role="button"] {
   .treatment-image-wrap { height: 470px; }
   .about-layout { grid-template-columns: minmax(0, 1fr) minmax(380px, .9fr); gap: 58px; }
   .about-gallery { min-height: 610px; }
-  .about-facts { gap: 16px; }
   .team-layout { gap: 65px; }
   .testimonial-layout { grid-template-columns: .18fr 1.2fr .7fr; gap: 30px; }
   .contact-layout { gap: 70px; }
@@ -1066,15 +1060,10 @@ button, a, [role="button"] {
 
   .about-section { padding: 100px 0; }
   .about-layout { grid-template-columns: 1fr; gap: 62px; }
-  .about-gallery { min-height: 520px; }
+  .about-gallery { min-height: clamp(280px, 70vw, 510px); }
   .about-image-main { inset: 0 9% 12% 0; border-radius: 30px 30px 110px 30px; }
   .about-image-detail { width: 48%; height: 34%; border-width: 7px; border-radius: 55px 18px 18px 18px; }
-  .since-seal { top: 24px; right: 0; width: 126px; height: 126px; }
-  .since-seal strong { font-size: 35px; }
-  .about-copy .about-intro { font-size: 19px; }
   .about-copy > p:not(.section-kicker) { font-size: 16px; }
-  .about-facts { grid-template-columns: 1fr 1fr; row-gap: 30px; margin: 40px 0; }
-  .about-facts div:last-child { grid-column: 1 / -1; }
 
   .team-section { padding: 100px 0; }
   .team-layout { grid-template-columns: 1fr; gap: 60px; }
