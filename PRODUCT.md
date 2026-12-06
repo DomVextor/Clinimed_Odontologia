@@ -31,6 +31,7 @@ O visitante pesquisa a clínica pelo celular ou computador, conhece tratamentos 
 - Site institucional de uma página com navegação para Início, Quem Somos, Tratamentos, Profissionais, Depoimentos, Blog e Contatos.
 - Ação principal: `Agende sua avaliação`.
 - Telefone e WhatsApp: (17) 3406-3074.
+- Segundo WhatsApp: (17) 99739-1415.
 - Endereço: Rua Itacolomi, 3142, Vila Marin, Votuporanga/SP, CEP 15500-467.
 - Funcionamento: segunda a sexta, das 09:00 às 19:00, sábado das 08:00 às 12:00 e domingo fechado.
 - Conteúdo institucional e operacional pode ser adaptado do site autorizado `https://plugodontologia.com.br/`.

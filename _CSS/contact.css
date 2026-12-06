@@ -126,3 +126,11 @@
   background: transparent;
   cursor: pointer;
 }
+
+.ct-channel--main .ct-wa-link {
+  min-height: 44px;
+  margin-top: 0;
+  padding-block: 10px;
+}
+.ct-wa-link:hover { text-decoration: underline; }
+.ct-wa-link:focus-visible { outline: 2px solid #e6f5b8; outline-offset: 3px; }

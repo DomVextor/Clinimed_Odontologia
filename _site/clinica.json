@@ -15,6 +15,7 @@
   "enderecoAtendimento": "enderecoCadastral",
   "telefone": {"exibicao": "(17) 3406-3074", "digitos": "551734063074"},
   "whatsapp": {"exibicao": "(17) 3406-3074", "digitos": "551734063074"},
+  "whatsappAlternativo": {"exibicao": "(17) 99739-1415", "digitos": "5517997391415"},
   "email": "votu.cdc@plugodontologia.com.br",
   "canalPrivacidade": "email",
   "horarios": [

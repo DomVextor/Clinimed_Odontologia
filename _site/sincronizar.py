@@ -51,12 +51,13 @@ def map_url(embedded=False):
 def contact_url(channel, message=None):
     if channel == "telefone":
         return "tel:+" + CLINIC[channel]["digitos"]
-    if channel == "whatsapp":
+    if channel in ("whatsapp", "whatsappAlternativo"):
         return "https://wa.me/" + CLINIC[channel]["digitos"] + ("?text=" + quote(message) if message else "")
     return "mailto:" + CLINIC["email"] + ("?subject=" + quote(message) if message else "")
 
 
 def tokens():
+    booking_message = "Olá, gostaria de agendar uma avaliação."
     values = {
         "marca": CLINIC["marca"],
         "razao": CLINIC["razaoSocial"],
@@ -70,9 +71,12 @@ def tokens():
         "enderecoCadastral": full_address(LEGAL_ADDRESS),
         "telLink": contact_url("telefone"),
         "waLink": contact_url("whatsapp"),
-        "agendamento": contact_url("whatsapp","Olá, gostaria de agendar uma avaliação."),
+        "agendamento": contact_url("whatsapp", booking_message),
+        "waLinkAlternativo": contact_url("whatsappAlternativo"),
+        "agendamentoAlternativo": contact_url("whatsappAlternativo", booking_message),
         "telefone": CLINIC["telefone"]["exibicao"],
         "whatsapp": CLINIC["whatsapp"]["exibicao"],
+        "whatsappAlternativo": CLINIC["whatsappAlternativo"]["exibicao"],
         "email": CLINIC["email"],
         "contatoPrivacidade": contact_url(CLINIC["canalPrivacidade"],"Privacidade e dados pessoais (LGPD)"),
         "maps": map_url(),
@@ -127,6 +131,10 @@ def entity():
         "logo": ORIGIN + "_IMAGES/logo-clinimed.png",
         "image": ORIGIN + "_IMAGES/clinica-fachada.png",
         "telephone": "+" + CLINIC["telefone"]["digitos"],
+        "contactPoint": [
+            {"@type":"ContactPoint","contactType":"WhatsApp","telephone":"+" + CLINIC[channel]["digitos"],"url":contact_url(channel)}
+            for channel in ("whatsapp", "whatsappAlternativo")
+        ],
         "email": CLINIC["email"],
         "address": {
             "@type": "PostalAddress",
@@ -188,6 +196,7 @@ def sync_html(path, values):
     document = meta_tags(document,url)
     document = re.sub(r'<link\s+rel="canonical"\s+href="[^"]+"',f'<link rel="canonical" href="{escape(url)}"',document)
     document = re.sub(r'<meta\s+property="og:url"\s+content="[^"]+"',f'<meta property="og:url" content="{escape(url)}"',document)
+    document = re.sub(r'href="https://wa\.me/\d+', f'href="{values["waLink"]}', document)
     for template in sorted(SOURCE.glob(f"{path.stem}-*.html")):
         key = template.stem.removeprefix(path.stem + "-")
         content = Template(template.read_text(encoding="utf-8")).substitute(values)
@@ -195,7 +204,6 @@ def sync_html(path, values):
     footer = Template((SOURCE/"rodape.html").read_text(encoding="utf-8")).substitute(values)
     document = generated_block(document, "rodape", footer)
     document = re.sub(r'href="tel:\+\d+"', f'href="{values["telLink"]}"', document)
-    document = re.sub(r'href="https://wa\.me/\d+', f'href="{values["waLink"]}', document)
     document = re.sub(r'href="https://www\.google\.com/maps/search/[^"]+"', f'href="{values["maps"]}"', document)
     schema_pattern = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)', re.S)
 
