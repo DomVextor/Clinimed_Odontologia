@@ -85,13 +85,15 @@ def tokens():
         "profAreas": " e ".join(DOCTOR["areasDeAtuacao"]),
     }
     result = {name: escape(value) for name, value in values.items()}
-    result["horarios"] = "<br>".join(
-        escape(f'{h["rotulo"]} · {format_time(h["abre"])} às {format_time(h["fecha"])}')
+    hours = [
+        (h["rotulo"], f'{format_time(h["abre"])} às {format_time(h["fecha"])}')
         for h in CLINIC["horarios"]
-    )
+    ]
+    hours.extend((day, "Fechado") for day in CLINIC["diasFechados"])
+    result["horarios"] = "<br>".join(f"{escape(day)} · {escape(time)}" for day, time in hours)
     result["horariosContato"] = "\n".join(
-        f'<div class="ct-hours-row"><span>{escape(h["rotulo"])}</span><strong>{escape(format_time(h["abre"]))} às {escape(format_time(h["fecha"]))}</strong></div>'
-        for h in CLINIC["horarios"]
+        f'<div class="ct-hours-row"><span>{escape(day)}</span><strong>{escape(time)}</strong></div>'
+        for day, time in hours
     )
     result["formacao"] = "\n".join(f"<li>{escape(course)}</li>" for course in DOCTOR["formacao"])
     result["especialidades"] = ""
