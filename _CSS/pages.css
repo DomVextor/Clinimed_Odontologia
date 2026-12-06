@@ -52,3 +52,9 @@
 @media (max-width: 767px) {
   .p-body #conteudo { padding-top: 101px; }
 }
+
+.p-callout-inner > div {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}

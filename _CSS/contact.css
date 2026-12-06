@@ -85,3 +85,44 @@
 @media(max-width:767px){.ct-shell{width:calc(100% - 40px)}.ct-hero-layout{grid-template-columns:1fr;gap:34px;min-height:0;padding:20px 0 103px}.ct-breadcrumb{margin-bottom:35px}.ct-hero h1{font-size:clamp(44px,10.5vw,64px)}.ct-hero-copy>p:not(.ct-kicker):not(.ct-breadcrumb){font-size:16px}.ct-hero-actions{gap:20px}.ct-hero-visual{padding:10px}.ct-hero-visual img{height:335px}.ct-hero-visual::before{inset:24px 3px 0 22px}.ct-photo-caption{left:0;bottom:29px;min-width:0;padding:12px 16px}.ct-photo-caption strong{font-size:17px}.ct-quick{padding-bottom:77px;margin-top:-45px}.ct-quick-heading{padding-top:70px}.ct-quick-heading .ct-title,.ct-title{font-size:clamp(37px,9.6vw,54px)}.ct-location{padding:77px 0}.ct-location-layout{gap:38px}.ct-address-block strong{font-size:32px}.ct-location-actions{gap:23px}.ct-final{padding:75px 0}.ct-final-layout{flex-direction:column;align-items:flex-start;gap:25px}.ct-final h2{font-size:43px}.ct-final .ct-pill{flex:initial}}
 @media(max-width:570px){.ct-channels{grid-template-columns:1fr}.ct-channel--main{grid-column:auto}.ct-channel{min-height:226px;padding:24px}.ct-channel h3{margin-top:21px}.ct-channel p{margin-bottom:15px}.ct-channel-bottom{padding-top:14px}.ct-map{border-width:7px;border-radius:24px}.ct-map iframe{height:325px}.ct-arrival-note img{width:90px;height:67px}.ct-hours-row{font-size:13px}.ct-breadcrumb{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.ct-main *, .ct-main *::before, .ct-main *::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+.ct-privacy-notice {
+  max-width: 800px;
+  margin: 24px 0 0;
+  color: #39584a;
+  font-size: .9375rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.ct-privacy-notice a, .ct-map-consent p a {
+  color: #0c6538;
+  font-weight: 710;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ct-map [hidden] { display: none !important; }
+.ct-map-consent {
+  display: grid;
+  align-content: center;
+  min-height: clamp(285px, 34vw, 416px);
+  padding: clamp(21px, 5vw, 52px);
+  background: radial-gradient(ellipse at 16% 0, #eff8e7, #deebdd);
+}
+.ct-map-consent h3 {
+  margin: 0 0 8px;
+  color: #153e2b;
+  font-family: "Baloo Bhaina 2", Arial, sans-serif;
+  font-size: clamp(1.75rem, 3vw, 2.45rem);
+  font-weight: 700;
+  line-height: 1.08;
+}
+.ct-map-consent p { margin: 0 0 12px; color: #365848; font-size: .9375rem; line-height: 1.55; }
+.ct-map-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 7px; }
+.ct-map-actions button { border: 0; cursor: pointer; text-align: left; }
+.ct-map [data-map-content] > button {
+  margin: 9px 14px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}

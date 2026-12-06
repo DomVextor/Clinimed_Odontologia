@@ -1,0 +1,43 @@
+{
+  "marca": "Clinimed Odontologia",
+  "razaoSocial": "Clinimed Odontologia de Votuporanga Ltda.",
+  "nomeFantasia": "Plug Odontologia",
+  "cnpj": "23.218.804/0001-67",
+  "registroClinica": "EPAO-CROSP 15747",
+  "responsavelTecnica": null,
+  "enderecoCadastral": {
+    "logradouro": "Rua Itacolomi",
+    "numero": "3142",
+    "bairro": "Vila Marim",
+    "cidade": "Votuporanga",
+    "uf": "SP",
+    "cep": "15500-467"
+  },
+  "enderecoAtendimento": "enderecoCadastral",
+  "telefone": {"exibicao": "(17) 3422-5921", "digitos": "551734225921"},
+  "whatsapp": {"exibicao": "(17) 99739-1415", "digitos": "5517997391415"},
+  "email": "votu.cdc@plugodontologia.com.br",
+  "canalPrivacidade": "email",
+  "horarios": [
+    {"rotulo": "Segunda a sexta", "dias": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "abre": "07:00", "fecha": "19:00"},
+    {"rotulo": "Sábado", "dias": ["Saturday"], "abre": "08:00", "fecha": "12:00"}
+  ],
+  "redesSociais": [],
+  "url": "https://clinimedodontologia.vercel.app/",
+  "consultaCNPJ": "https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp",
+  "consultaCRO": "https://crosp.org.br/inscricao-e-registro/consulta_de_profissionais/",
+  "profissional": {
+    "nome": "Alessandra Mello Santos",
+    "registro": "CRO-SP 65.864",
+    "profissao": "Cirurgiã-dentista",
+    "qualificacao": "Clínica geral",
+    "areasDeAtuacao": ["Ortodontia", "Ortopedia Facial"],
+    "formacao": [
+      "Graduação em Odontologia · Faculdade de Odontologia de Barretos (SP)",
+      "Atualização em Odontopediatria · APCD, Araçatuba (SP)",
+      "Atualização em Ortodontia Corretiva e Ortopedia · C.E.C. Dr. Paulo Pain",
+      "Curso de Prótese Fixa · UNESP, Araraquara (SP)"
+    ],
+    "especialidadesRegistradas": []
+  }
+}
