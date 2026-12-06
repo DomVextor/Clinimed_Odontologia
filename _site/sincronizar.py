@@ -56,8 +56,18 @@ def contact_url(channel, message=None):
     return "mailto:" + CLINIC["email"] + ("?subject=" + quote(message) if message else "")
 
 
+def gmail_url(subject=None):
+    params = {"view": "cm", "fs": "1", "to": CLINIC["email"]}
+    if subject:
+        params["su"] = subject
+    return "https://mail.google.com/mail/?" + urlencode(params)
+
+
 def tokens():
     booking_message = "Olá, gostaria de agendar uma avaliação."
+    privacy_subject = "Privacidade e dados pessoais (LGPD)"
+    privacy_channel = CLINIC["canalPrivacidade"]
+    privacy_link = contact_url(privacy_channel, privacy_subject)
     values = {
         "marca": CLINIC["marca"],
         "razao": CLINIC["razaoSocial"],
@@ -78,7 +88,9 @@ def tokens():
         "whatsapp": CLINIC["whatsapp"]["exibicao"],
         "whatsappAlternativo": CLINIC["whatsappAlternativo"]["exibicao"],
         "email": CLINIC["email"],
-        "contatoPrivacidade": contact_url(CLINIC["canalPrivacidade"],"Privacidade e dados pessoais (LGPD)"),
+        "emailWeb": gmail_url(),
+        "contatoPrivacidade": privacy_link,
+        "contatoPrivacidadeWeb": gmail_url(privacy_subject) if privacy_channel == "email" else privacy_link,
         "maps": map_url(),
         "mapaIncorporado": map_url(embedded=True),
         "consultaCNPJ": CLINIC["consultaCNPJ"],

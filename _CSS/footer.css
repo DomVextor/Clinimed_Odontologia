@@ -331,3 +331,16 @@
 @media (max-width: 420px) {
   .clinic-info__data { grid-template-columns: 1fr; }
 }
+
+.clinic-footer__email .clinic-footer__contact-item { margin-bottom: 0; }
+.clinic-footer__email-app {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  color: #bdd7c8;
+  font-size: .8125rem;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.clinic-footer__email-app:hover { color: #d5f7b6; }
