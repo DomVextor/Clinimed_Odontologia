@@ -132,3 +132,10 @@
  .tx-hub .tx-faq-list summary{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){.tx-hub *, .tx-hub *::before,.tx-hub *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.tx-hub :is(.tx-action-arrow,.tx-card,.tx-read,.tx-button){transform:none!important}}
+
+/* Centraliza o último card apenas no catálogo completo de três colunas. */
+@media (width > 1120px) {
+  .tx-hub .tx-grid:not(:has(> .tx-card[hidden])) > #tratamento-11 {
+    grid-column: 2;
+  }
+}
