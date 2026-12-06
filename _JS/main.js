@@ -208,5 +208,5 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-const year = document.querySelector("#current-year");
+const year = document.querySelector("[data-clinic-year]");
 if (year) year.textContent = String(new Date().getFullYear());

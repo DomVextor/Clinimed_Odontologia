@@ -1,0 +1,43 @@
+{
+  "marca": "Clinimed Odontologia",
+  "razaoSocial": "Clinimed Odontologia de Votuporanga Ltda.",
+  "cnpj": "23.218.804/0001-67",
+  "registroClinica": "EPAO-CROSP 15747",
+  "responsavelTecnica": null,
+  "enderecoCadastral": {
+    "logradouro": "Rua Itacolomi",
+    "numero": "3142",
+    "bairro": "Vila Marim",
+    "cidade": "Votuporanga",
+    "uf": "SP",
+    "cep": "15500-467"
+  },
+  "enderecoAtendimento": "enderecoCadastral",
+  "telefone": {"exibicao": "(17) 3406-3074", "digitos": "551734063074"},
+  "whatsapp": {"exibicao": "(17) 3406-3074", "digitos": "551734063074"},
+  "whatsappAlternativo": {"exibicao": "(17) 99739-1415", "digitos": "5517997391415"},
+  "email": "clinimedodontologia@gmail.com",
+  "canalPrivacidade": "email",
+  "horarios": [
+    {"rotulo": "Segunda a sexta", "dias": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "abre": "09:00", "fecha": "19:00"},
+    {"rotulo": "Sábado", "dias": ["Saturday"], "abre": "08:00", "fecha": "12:00"}
+  ],
+  "diasFechados": ["Domingo"],
+  "redesSociais": [],
+  "url": "https://clinimedodontologia.vercel.app/",
+  "consultaCNPJ": "https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp",
+  "profissional": {
+    "nome": "Alessandra Mello Santos",
+    "registro": "CRO-SP 65.864",
+    "profissao": "Cirurgiã-dentista",
+    "qualificacao": "Clínica geral",
+    "areasDeAtuacao": ["Ortodontia", "Ortopedia Facial"],
+    "formacao": [
+      "Graduação em Odontologia · Faculdade de Odontologia de Barretos (SP)",
+      "Atualização em Odontopediatria · APCD, Araçatuba (SP)",
+      "Atualização em Ortodontia Corretiva e Ortopedia · C.E.C. Dr. Paulo Pain",
+      "Curso de Prótese Fixa · UNESP, Araraquara (SP)"
+    ],
+    "especialidadesRegistradas": []
+  }
+}
