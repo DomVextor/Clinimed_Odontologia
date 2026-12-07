@@ -202,6 +202,24 @@ def meta_tags(document, url):
     return document
 
 
+def footer_contact(path, values):
+    phone = CLINIC["telefone"]["digitos"]
+    whatsapp = CLINIC["whatsapp"]["digitos"]
+    if path.stem == "profissionais" and phone == whatsapp:
+        template = '''<div class="clinic-footer__contact-group">
+          <span class="clinic-footer__meta-label">Telefone e WhatsApp</span>
+          <strong>${telefone}</strong>
+          <div class="professionals-contact-actions">
+            <a href="${telLink}">Ligar</a>
+            <a href="${waLink}" target="_blank" rel="noopener noreferrer">Abrir WhatsApp</a>
+          </div>
+        </div>'''
+    else:
+        template = '''<a class="clinic-footer__contact-item" href="${telLink}"><span class="clinic-footer__meta-label">Telefone</span><span>${telefone}</span></a>
+        <a class="clinic-footer__contact-item" href="${waLink}" target="_blank" rel="noopener noreferrer"><span class="clinic-footer__meta-label">WhatsApp</span><span>${whatsapp}</span></a>'''
+    return Template(template).substitute(values)
+
+
 def sync_html(path, values):
     document = path.read_text(encoding="utf-8")
     url = ORIGIN + ("" if path.name == "index.html" else path.name)
@@ -213,7 +231,8 @@ def sync_html(path, values):
         key = template.stem.removeprefix(path.stem + "-")
         content = Template(template.read_text(encoding="utf-8")).substitute(values)
         document = generated_block(document, key, content)
-    footer = Template((SOURCE/"rodape.html").read_text(encoding="utf-8")).substitute(values)
+    footer_values = {**values, "contatoPrincipal": footer_contact(path, values)}
+    footer = Template((SOURCE/"rodape.html").read_text(encoding="utf-8")).substitute(footer_values)
     document = generated_block(document, "rodape", footer)
     document = re.sub(r'href="tel:\+\d+"', f'href="{values["telLink"]}"', document)
     document = re.sub(r'href="https://www\.google\.com/maps/search/[^"]+"', f'href="{values["maps"]}"', document)
