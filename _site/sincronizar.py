@@ -63,6 +63,12 @@ def gmail_url(subject=None):
     return "https://mail.google.com/mail/?" + urlencode(params)
 
 
+def education_item(course):
+    name, _, institution = course.partition(" · ")
+    detail = f"<span>{escape(institution)}</span>" if institution else ""
+    return f"<li><strong>{escape(name)}</strong>{detail}</li>"
+
+
 def tokens():
     booking_message = "Olá, gostaria de agendar uma avaliação."
     privacy_subject = "Privacidade e dados pessoais (LGPD)"
@@ -111,7 +117,7 @@ def tokens():
         f'<div class="ct-hours-row"><span>{escape(day)}</span><strong>{escape(time)}</strong></div>'
         for day, time in hours
     )
-    result["formacao"] = "\n".join(f"<li>{escape(course)}</li>" for course in DOCTOR["formacao"])
+    result["formacao"] = "\n        ".join(education_item(course) for course in DOCTOR["formacao"])
     result["especialidades"] = ""
     if DOCTOR["especialidadesRegistradas"]:
         specialties = ", ".join(DOCTOR["especialidadesRegistradas"])
